@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="FIRELAB — Khám phá bài học Hóa học 10 về sự cháy qua một website tương tác.">
+<title>FIRELAB — Explore the Science of Fire</title>
+<style>
+:root{--bg:#070b18;--panel:#101b30;--panel2:#15243b;--cyan:#67e8f9;--orange:#ff8748;--gold:#ffd78a;--white:#f4f7ff;--muted:#a6b4c9;--line:#ffffff19}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 82% 5%,#163653 0,transparent 32%),radial-gradient(ellipse at 5% 55%,#421d2b40 0,transparent 30%),var(--bg);color:var(--white);font-family:"Segoe UI",Arial,Tahoma,sans-serif;line-height:1.65}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(#82d9ed14 1px,transparent 1px),linear-gradient(90deg,#82d9ed14 1px,transparent 1px);background-size:48px 48px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.topbar{position:fixed;z-index:20;inset:0 0 auto;height:74px;padding:0 clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#070b18d9;backdrop-filter:blur(18px)}.brand{font-weight:900;letter-spacing:2px;font-size:17px;line-height:1.1}.brand span{color:var(--orange)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:6px}.nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px)}.nav a{font-size:11px;color:#c4d1e2;transition:.2s}.nav a:hover{color:var(--cyan)}.nav .deck-link{border:1px solid #67e8f955;border-radius:9px;padding:9px 13px;color:var(--cyan)}.menu-btn{display:none;border:1px solid var(--line);background:#ffffff0a;color:white;border-radius:9px;padding:8px 11px}
+.progress-line{position:fixed;z-index:22;top:73px;left:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--orange));width:0}
+.wrap{width:min(1160px,90%);margin:auto}.hero{min-height:100vh;padding:145px 0 85px;display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center;position:relative}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:3px}.eyebrow:before{content:"";width:30px;height:1px;background:var(--orange)}h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(54px,8vw,108px);line-height:.95;letter-spacing:-4px;margin:25px 0}.hero h1 em{font-style:normal;color:var(--orange);text-shadow:0 0 50px #ff713955}.hero-copy>p{max-width:610px;color:#c4d1e2;font-size:clamp(16px,1.8vw,20px);line-height:1.8}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chip{border:1px solid var(--line);background:#ffffff08;border-radius:8px;padding:9px 13px;font-size:11px;color:#dce7f5}.chip b{color:var(--gold)}
+.hero-visual{min-height:440px;display:grid;place-items:center;position:relative}.core{width:min(340px,70vw);aspect-ratio:1;border:1px solid #67e8f955;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ff8b4822,transparent 68%);box-shadow:0 0 100px #ff78301c,inset 0 0 70px #67e8f91a;animation:breathe 6s ease-in-out infinite}.core:before,.core:after{content:"";position:absolute;inset:8%;border:1px dashed #67e8f977;border-radius:50%;animation:spin 38s linear infinite}.core:after{inset:22%;border-color:#ff9b4b77;animation-direction:reverse;animation-duration:55s}.flame{width:46%;height:67%;position:relative;filter:drop-shadow(0 0 18px #ff6b32) drop-shadow(0 0 35px #ff6b3288);animation:flicker 1.7s ease-in-out infinite alternate}.flame:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#ff4428 0%,#ff8a32 48%,#ffe49a 100%);clip-path:polygon(50% 0,61% 24%,82% 39%,74% 57%,94% 77%,76% 96%,26% 100%,6% 80%,20% 57%,13% 39%,38% 52%);border-radius:48% 52% 45% 55%}.flame:after{content:"";position:absolute;width:38%;height:45%;bottom:6%;left:31%;background:linear-gradient(#fffbdc,#ffd45b 65%,#ff8a24);clip-path:polygon(50% 0,80% 50%,65% 100%,30% 100%,12% 57%);border-radius:50%}.float-tag{position:absolute;border:1px solid var(--line);background:#0c1728e8;color:var(--cyan);font-size:9px;letter-spacing:1px;padding:9px 12px;border-radius:7px;animation:float 5s ease-in-out infinite}.tag-a{top:15%;left:0}.tag-b{right:0;top:40%;animation-delay:-2s}.tag-c{bottom:12%;left:12%;animation-delay:-3.5s}
+.section{padding:105px 0;position:relative}.section.alt{background:linear-gradient(180deg,transparent,#0d1728aa 18%,#0d1728aa 82%,transparent)}.section-head{max-width:760px;margin-bottom:38px}.section-head h2{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-1.5px;margin:15px 0}.section-head h2 span{color:var(--orange)}.section-head p{color:var(--muted);font-size:16px;max-width:700px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#14243be8,#0b1526ee);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}.card:hover{transform:translateY(-5px);border-color:#67e8f966;box-shadow:0 24px 65px #0005}.card .num{font-size:38px;font-weight:900;color:var(--orange);line-height:1}.card h3{font-size:19px;margin:18px 0 9px}.card p{color:#b7c5d8;font-size:14px;margin:0}.tagline{font-size:9px;color:var(--cyan);letter-spacing:2px;font-weight:700;margin-top:18px}
+.feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:stretch}.feature .card{padding:clamp(22px,3vw,36px)}.feature .big-num{font-size:clamp(60px,8vw,100px);font-weight:900;line-height:1;color:var(--orange)}.note{border-left:3px solid var(--orange);background:#ff874812;border-radius:0 10px 10px 0;padding:13px 16px;margin-top:20px;color:#e7d9cf;font-size:13px}.table-title{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:700}.table-caption{font-weight:700;margin:9px 0 16px}.table-shell{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#081321}.data-table{width:100%;border-collapse:collapse;font-size:12px;min-width:440px}.data-table th{text-align:left;color:var(--cyan);background:#1a2b43}.data-table th,.data-table td{padding:11px 13px;border-bottom:1px solid #ffffff12}.data-table td:nth-child(2),.data-table td:nth-child(4){color:var(--gold);font-variant-numeric:tabular-nums}.data-table tr:last-child td{border:0}.small-note{font-size:10px;color:var(--muted);margin:10px 0 0}
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.compare .card{border-top:3px solid var(--cyan)}.compare .card:nth-child(2){border-top-color:var(--orange)}.compare .card:nth-child(3){border-top-color:var(--gold)}.question-line{font-size:20px;font-weight:750;line-height:1.45;margin:17px 0 12px}
+.interactive-box{max-width:850px;background:linear-gradient(145deg,#14243be8,#0b1526ee);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,38px)}.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:700}.quiz-track{height:4px;background:#ffffff18;border-radius:9px;margin:15px 0 25px;overflow:hidden}.quiz-track span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .35s}.interactive-box h3{font-size:clamp(18px,2.5vw,25px);line-height:1.5}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.answer{border:1px solid var(--line);background:#ffffff08;border-radius:10px;padding:13px 15px;color:#eaf1fb;text-align:left;font-size:13px;line-height:1.5;transition:.2s}.answer:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px)}.answer:disabled{cursor:default;opacity:.9}.answer.correct{border-color:#55dfa1;background:#55dfa11a}.answer.wrong{border-color:#ff795f;background:#ff795f18}.feedback{min-height:28px;color:var(--gold);font-size:12px}.quiz-actions{display:flex;align-items:center;justify-content:space-between;gap:15px}.btn{border:1px solid var(--line);background:#ffffff0b;color:var(--white);border-radius:9px;padding:11px 16px;font-size:12px}.btn.primary{background:linear-gradient(110deg,#ff783d,#ffc46b);color:#1a1110;border:0;font-weight:800}.btn:disabled{opacity:.35;cursor:not-allowed}.result{display:none}.result.show{display:block}.result strong{font-size:58px;color:var(--orange)}
+.safety{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.safety .card{padding:22px}.safety .symbol{font-size:26px}.safety h3{font-size:16px;margin:12px 0 7px}.safety p{font-size:13px}
+footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.backtop{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}@keyframes flicker{0%{transform:rotate(-2deg) scale(.96,.98)}40%{transform:rotate(1deg) scale(1.04,1.05)}100%{transform:rotate(2deg) scale(1,.98)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:850px){.nav{display:none;position:absolute;top:73px;left:0;right:0;background:#080f1fea;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:8px}.menu-btn{display:block}.hero{grid-template-columns:1fr;padding-top:130px}.hero-visual{min-height:330px}.core{width:270px}.feature{grid-template-columns:1fr}.cards,.compare,.safety{grid-template-columns:1fr}.section{padding:78px 0}.answers{grid-template-columns:1fr}.tag-a{left:3%}.tag-b{right:2%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress-line" id="readingProgress"></div>
+<header class="topbar">
+ <a class="brand" href="#top">FIRE<span>LAB</span><small>CHEMISTRY • GRADE 10</small></a>
+ <nav class="nav" id="nav"><a href="#overview">Tổng quan</a><a href="#flash">Điểm chớp cháy</a><a href="#flame">Nhiệt độ ngọn lửa</a><a href="#auto">Tự bốc cháy</a><a href="#quiz">Quiz</a><a class="deck-link" href="./">← Trang trình chiếu</a></nav>
+ <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+</header>
+<main id="top">
+<section class="hero wrap">
+ <div class="hero-copy">
+  <div class="eyebrow">CHEMISTRY / CHAPTER 06</div>
+  <h1>THE<br><em>FIRE</em><br>SCIENCE.</h1>
+  <p>Khám phá khoa học đằng sau sự cháy qua ba khái niệm quan trọng: điểm chớp cháy, nhiệt độ ngọn lửa và nhiệt độ tự bốc cháy.</p>
+  <div class="chips"><span class="chip"><b>03</b> khái niệm cốt lõi</span><span class="chip"><b>03</b> bảng dữ liệu</span><span class="chip">Tương tác & khám phá</span></div>
+ </div>
+ <div class="hero-visual" aria-label="Minh họa ngọn lửa"><div class="core"><div class="flame"></div></div><span class="float-tag tag-a">FLASH POINT</span><span class="float-tag tag-b">FLAME TEMP.</span><span class="float-tag tag-c">AUTOIGNITION</span></div>
+</section>
+<section class="section alt" id="overview"><div class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">01 / THE BIG PICTURE</div><h2>Ba khái niệm.<br><span>Ba ý nghĩa khác nhau.</span></h2><p>Cùng liên quan đến sự cháy, nhưng mỗi đại lượng trả lời một câu hỏi riêng. Hãy nắm bản chất trước khi xem số liệu.</p></div>
+ <div class="cards">
+  <article class="card reveal"><div class="num">01</div><h3>Điểm chớp cháy</h3><p>Nhiệt độ thấp nhất để hơi của chất cháy có thể bắt cháy khi gặp nguồn lửa.</p><div class="tagline">FLASH POINT</div></article>
+  <article class="card reveal"><div class="num">02</div><h3>Nhiệt độ ngọn lửa</h3><p>Nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy chất cháy.</p><div class="tagline">FLAME TEMPERATURE</div></article>
+  <article class="card reveal"><div class="num">03</div><h3>Nhiệt độ tự bốc cháy</h3><p>Nhiệt độ thấp nhất để chất tự cháy trong không khí mà không cần nguồn lửa.</p><div class="tagline">AUTOIGNITION</div></article>
+ </div>
+</div></section>
+<section class="section" id="flash"><div class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">02 / FLASH POINT</div><h2>Điểm <span>chớp cháy.</span></h2><p>Nhiệt độ thấp nhất ở áp suất khí quyển mà chất cháy tạo ra lượng hơi đủ lớn để bắt cháy trong không khí khi gặp nguồn lửa.</p></div>
+ <div class="feature">
+  <article class="card reveal"><div class="big-num">01</div><h3>Bản chất cần nhớ</h3><p>Khi nhiệt độ tăng, chất lỏng tạo ra hơi. Đến một ngưỡng nhất định, lượng hơi có thể bắt cháy khi gặp nguồn lửa.</p><div class="note">Điểm chớp cháy thấp thường cho thấy chất lỏng dễ tạo hơi bắt cháy hơn ở nhiệt độ môi trường.</div></article>
+  <article class="card reveal"><div class="table-title">TABLE 6.1 / FLASH POINT (°C)</div><div class="table-caption">Điểm chớp cháy của một số nhiên liệu</div><div class="table-shell"><table class="data-table"><thead><tr><th>Nhiên liệu</th><th>°C</th><th>Nhiên liệu</th><th>°C</th></tr></thead><tbody><tr><td>Propane</td><td>−105</td><td>Ethylene glycol</td><td>111</td></tr><tr><td>Pentane</td><td>−49</td><td>Diethyl ether</td><td>−45</td></tr><tr><td>Hexane</td><td>−22</td><td>Acetaldehyde</td><td>−39</td></tr><tr><td>Benzene</td><td>−11</td><td>Acetone</td><td>−20</td></tr><tr><td>Nitrobenzene</td><td>88</td><td>Formic acid</td><td>50</td></tr><tr><td>Ethanol</td><td>13</td><td>Stearic acid</td><td>196</td></tr><tr><td>Methanol</td><td>11</td><td>Triethylamine</td><td>−7</td></tr></tbody></table></div><p class="small-note">Số liệu theo Bảng 6.1 trong tài liệu bài học.</p></article>
+ </div>
+</div></section>
+<section class="section alt" id="flame"><div class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">03 / FLAME TEMPERATURE</div><h2>Nhiệt độ <span>ngọn lửa.</span></h2><p>Là nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy chất cháy ở áp suất khí quyển.</p></div>
+ <div class="feature">
+  <article class="card reveal"><div class="big-num">02</div><h3>Điều gì ảnh hưởng?</h3><p>Nhiệt độ ngọn lửa phản ánh mức nhiệt do phản ứng cháy tạo ra. Giá trị có thể thay đổi theo nhiên liệu và điều kiện môi trường.</p><div class="note">Cùng một nhiên liệu, điều kiện cháy khác nhau có thể tạo ra nhiệt độ ngọn lửa khác nhau.</div></article>
+  <article class="card reveal"><div class="table-title">TABLE 6.2 / FLAME TEMPERATURE (K)</div><div class="table-caption">Nhiệt độ ngọn lửa trong không khí ở 1 atm</div><div class="table-shell"><table class="data-table"><thead><tr><th>Nhiên liệu</th><th>K</th><th>Nhiên liệu</th><th>K</th></tr></thead><tbody><tr><td>Carbon monoxide</td><td>2 400</td><td>Acetylene</td><td>2 600</td></tr><tr><td>Hydrogen</td><td>2 400</td><td>Propane</td><td>2 260</td></tr><tr><td>Methane</td><td>2 220</td><td>Benzene</td><td>2 370</td></tr><tr><td>Than đá</td><td>2 200</td><td>Dầu đốt</td><td>2 300</td></tr></tbody></table></div><p class="small-note">Ví dụ trong sách: acetylene – oxygen có thể đạt 3 410 K.</p></article>
+ </div>
+</div></section>
+<section class="section" id="auto"><div class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">04 / AUTOIGNITION TEMPERATURE</div><h2>Nhiệt độ <span>tự bốc cháy.</span></h2><p>Nhiệt độ thấp nhất ở áp suất khí quyển mà chất cháy tự cháy trong không khí, không cần tiếp xúc với nguồn lửa.</p></div>
+ <div class="feature">
+  <article class="card reveal"><div class="big-num">03</div><h3>Điểm mấu chốt</h3><p>Khác với điểm chớp cháy, hiện tượng tự bốc cháy không cần có nguồn lửa tiếp xúc với chất cháy.</p><div class="note">Nhiệt độ tự bốc cháy càng thấp thì khả năng gây cháy, nổ càng cao. Cần tránh nguồn nhiệt và tuân thủ quy tắc bảo quản an toàn.</div></article>
+  <article class="card reveal"><div class="table-title">TABLE 6.3 / AUTOIGNITION (°C)</div><div class="table-caption">Nhiệt độ tự bốc cháy của một số chất</div><div class="table-shell"><table class="data-table"><thead><tr><th>Nhiên liệu</th><th>°C</th><th>Nhiên liệu</th><th>°C</th></tr></thead><tbody><tr><td>Carbon monoxide</td><td>605</td><td>Propane</td><td>470</td></tr><tr><td>Hydrogen</td><td>560</td><td>Pentane</td><td>285</td></tr><tr><td>Methane</td><td>610</td><td>Octane</td><td>210</td></tr><tr><td>Ethane</td><td>525</td><td>Benzene</td><td>555</td></tr></tbody></table></div><p class="small-note">Số liệu theo Bảng 6.3 trong tài liệu bài học.</p></article>
+ </div>
+</div></section>
+<section class="section alt"><div class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">05 / QUICK COMPARISON</div><h2>Phân biệt trong <span>10 giây.</span></h2><p>Hãy nhớ câu hỏi cốt lõi mà từng đại lượng trả lời.</p></div>
+ <div class="compare">
+  <article class="card reveal"><div class="tagline">FLASH POINT</div><div class="question-line">Có nguồn lửa — hơi bắt cháy ở nhiệt độ nào?</div><p>Nhấn mạnh khả năng bắt cháy của hơi khi gặp nguồn lửa.</p></article>
+  <article class="card reveal"><div class="tagline">FLAME TEMPERATURE</div><div class="question-line">Phản ứng cháy tạo ra mức nhiệt cao nhất bao nhiêu?</div><p>Nhấn mạnh nhiệt độ do phản ứng đốt cháy tạo ra.</p></article>
+  <article class="card reveal"><div class="tagline">AUTOIGNITION</div><div class="question-line">Không có nguồn lửa — chất tự cháy ở nhiệt độ nào?</div><p>Nhấn mạnh khả năng tự cháy trong không khí.</p></article>
+ </div>
+</div></section>
+<section class="section" id="quiz"><div class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">06 / KNOWLEDGE ARENA</div><h2>Fire <span>challenge.</span></h2><p>5 câu hỏi nhanh để kiểm tra mức độ ghi nhớ. Chọn đáp án rồi xem giải thích ngay.</p></div>
+ <div class="interactive-box reveal"><div class="quiz-meta"><span id="qCounter">QUESTION 01 / 05</span><span id="scoreLabel">SCORE 0</span></div><div class="quiz-track"><span id="quizProgress"></span></div><div id="questionArea"><h3 id="question">Điểm chớp cháy là nhiệt độ thấp nhất ở điều kiện nào?</h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="quiz-actions"><span style="color:var(--muted);font-size:10px">Chọn một đáp án đúng nhất</span><button class="btn primary" id="nextQuestion" disabled>Tiếp theo →</button></div></div><div class="result" id="result"><div class="tagline">CHALLENGE COMPLETE</div><strong id="finalScore">0/5</strong><p id="finalText"></p><button class="btn primary" id="restart">↻ Làm lại</button></div></div>
+</div></section>
+<section class="section alt"><div class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">07 / RECAP & SAFETY</div><h2>Kiến thức vững vàng.<br><span>An toàn là ưu tiên.</span></h2><p>Hiểu đúng bản chất là bước đầu tiên để học và ứng dụng kiến thức hóa học một cách có trách nhiệm.</p></div>
+ <div class="cards safety">
+  <article class="card reveal"><div class="symbol">🚫</div><h3>Không tự thử lửa</h3><p>Không đốt, đun nóng hay trộn nhiên liệu để kiểm tra.</p></article>
+  <article class="card reveal"><div class="symbol">🧯</div><h3>Tránh nguồn gây cháy</h3><p>Tuân thủ biển báo và quy định an toàn phòng thí nghiệm.</p></article>
+  <article class="card reveal"><div class="symbol">👩‍🔬</div><h3>Học cùng giáo viên</h3><p>Chỉ quan sát thí nghiệm trong môi trường kiểm soát.</p></article>
+ </div>
+ <div class="card reveal" style="margin-top:18px"><h3>Ghi nhớ nhanh</h3><p><b style="color:var(--orange)">Điểm chớp cháy:</b> hơi bắt cháy khi gặp nguồn lửa. &nbsp; <b style="color:var(--orange)">Nhiệt độ ngọn lửa:</b> mức nhiệt do phản ứng cháy tạo ra. &nbsp; <b style="color:var(--orange)">Tự bốc cháy:</b> chất tự cháy trong không khí, không cần nguồn lửa.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>FIRELAB · CHEMISTRY GRADE 10</span><span>Cảm ơn thầy cô và các bạn đã theo dõi.</span><a class="backtop" href="#top">Lên đầu trang ↑</a></div></footer>
+<script>
+const menu=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const progress=document.getElementById('readingProgress');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+const questions=[
+{q:'Điểm chớp cháy là nhiệt độ thấp nhất ở điều kiện nào?',a:['Áp suất khí quyển, có lượng hơi đủ để bắt cháy khi gặp nguồn lửa','Chất tự cháy mà không cần nguồn lửa','Nhiệt độ cao nhất của phản ứng cháy','Nhiệt độ sôi của chất lỏng'],c:0,e:'Đúng! Điểm chớp cháy gắn với lượng hơi đủ lớn để bốc cháy khi gặp nguồn lửa.'},
+{q:'Đại lượng nào mô tả nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy?',a:['Điểm chớp cháy','Nhiệt độ ngọn lửa','Nhiệt độ tự bốc cháy','Nhiệt độ nóng chảy'],c:1,e:'Chính xác. Đó là nhiệt độ ngọn lửa.'},
+{q:'Nhiệt độ tự bốc cháy có đặc điểm nào?',a:['Bắt buộc phải có tia lửa tiếp xúc','Chất tự cháy trong không khí mà không cần nguồn lửa','Luôn bằng điểm chớp cháy','Chỉ áp dụng cho chất rắn'],c:1,e:'Đúng! Chất tự cháy trong không khí mà không cần tiếp xúc nguồn lửa.'},
+{q:'Theo Bảng 6.1, chất nào có điểm chớp cháy thấp nhất trong danh sách?',a:['Ethanol','Benzene','Propane','Methanol'],c:2,e:'Propane có điểm chớp cháy −105 °C trong Bảng 6.1.'},
+{q:'Theo Bảng 6.3, chất nào có nhiệt độ tự bốc cháy thấp nhất trong các chất được liệt kê?',a:['Methane','Octane','Hydrogen','Carbon monoxide'],c:1,e:'Octane có nhiệt độ tự bốc cháy 210 °C trong Bảng 6.3.'}
+];
+let qi=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function renderQuestion(){locked=false;const q=questions[qi];$('qCounter').textContent='QUESTION '+String(qi+1).padStart(2,'0')+' / 05';$('scoreLabel').textContent='SCORE '+score;$('quizProgress').style.width=(qi/questions.length*100)+'%';$('question').textContent=q.q;$('feedback').textContent='';$('nextQuestion').disabled=true;$('nextQuestion').textContent=qi===questions.length-1?'Xem kết quả →':'Tiếp theo →';$('answers').innerHTML='';q.a.forEach((v,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+v;b.addEventListener('click',()=>chooseAnswer(i,b));$('answers').appendChild(b)})}
+function chooseAnswer(i,el){if(locked)return;locked=true;const q=questions[qi];document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){score++;$('feedback').textContent='✓ '+q.e}else{el.classList.add('wrong');$('feedback').textContent='✦ Chưa chính xác. '+q.e}$('scoreLabel').textContent='SCORE '+score;$('nextQuestion').disabled=false}
+$('nextQuestion').addEventListener('click',()=>{if(!locked)return;qi++;if(qi<questions.length)renderQuestion();else{$('questionArea').style.display='none';$('result').classList.add('show');$('quizProgress').style.width='100%';$('finalScore').textContent=score+'/5';$('finalText').textContent=score===5?'Hoàn hảo! Bạn đã nắm vững các khái niệm cốt lõi.':score>=3?'Rất tốt! Hãy xem lại phần giải thích để củng cố kiến thức.':'Hãy ôn lại các phần lý thuyết rồi thử sức lần nữa nhé.'}});
+$('restart').addEventListener('click',()=>{qi=0;score=0;$('result').classList.remove('show');$('questionArea').style.display='block';renderQuestion()});
+renderQuestion();
+</script>
+</body>
+</html>
